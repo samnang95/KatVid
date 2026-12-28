@@ -1,4 +1,4 @@
-package com.example.katvid
+package com.yourname.katvid
 
 import org.junit.Test
 

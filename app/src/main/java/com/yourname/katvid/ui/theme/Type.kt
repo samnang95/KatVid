@@ -1,4 +1,4 @@
-package com.example.katvid.ui.theme
+package com.yourname.katvid.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

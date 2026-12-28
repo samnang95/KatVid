@@ -1,0 +1,69 @@
+<resources>
+    <!-- Common actions -->
+    <string name="action_back">ថយក្រោយ</string>
+    <string name="action_cancel">បោះបង់</string>
+    <string name="action_try_again">ព្យាយាមម្ដងទៀត</string>
+    <string name="action_allow">អនុញ្ញាត</string>
+    <string name="action_play">ចាក់</string>
+    <string name="action_pause">ផ្អាក</string>
+    <string name="action_share">ចែករំលែក</string>
+    <string name="action_edit_another">កែវីដេអូផ្សេងទៀត</string>
+    <string name="action_back_to_editor">ត្រឡប់ទៅការកែ</string>
+    <string name="action_choose_another">ជ្រើសរើសវីដេអូផ្សេង</string>
+
+    <!-- Home -->
+    <string name="home_tagline">កាត់ និងបង្រួមវីដេអូរបស់អ្នក</string>
+    <string name="home_privacy">ការងារទាំងអស់ធ្វើឡើងនៅលើទូរសព្ទរបស់អ្នក។ គ្មានអ្វីត្រូវបានផ្ទុកឡើងទេ។</string>
+    <string name="select_video">ជ្រើសរើសវីដេអូ</string>
+
+    <!-- Editor -->
+    <string name="editor_title">កែវីដេអូ</string>
+    <string name="loading_video">កំពុងបើកវីដេអូ…</string>
+    <string name="trim_start">ចាប់ផ្ដើម</string>
+    <string name="trim_end">បញ្ចប់</string>
+    <string name="trim_length">រយៈពេល</string>
+    <string name="trim_start_handle">ចំណុចកាត់ចាប់ផ្ដើម</string>
+    <string name="trim_end_handle">ចំណុចកាត់បញ្ចប់</string>
+    <string name="quality_title">គុណភាព</string>
+    <string name="quality_original">ដើម</string>
+    <string name="original_resolution">ដើម៖ %1$d × %2$d</string>
+    <string name="quality_no_upscale">ទំហំដែលធំជាងវីដេអូដើមត្រូវបានបិទ ដូច្នេះវីដេអូរបស់អ្នកមិនត្រូវបានពង្រីកទេ។</string>
+    <string name="estimated_size_label">ទំហំប៉ាន់ស្មាន</string>
+    <string name="estimated_size_value">ប្រហែល %1$s</string>
+    <string name="estimate_note">នេះគ្រាន់តែជាការប៉ាន់ស្មានប៉ុណ្ណោះ។ ទំហំចុងក្រោយអាចខុសគ្នា។</string>
+    <string name="no_audio_note">វីដេអូនេះគ្មានសំឡេងទេ។ វានឹងត្រូវរក្សាទុកដោយគ្មានសំឡេង។</string>
+    <string name="export_button">នាំចេញ</string>
+
+    <!-- Export -->
+    <string name="exporting_title">កំពុងនាំចេញវីដេអូ</string>
+    <string name="exporting_message">សូមបើក KatVid ទុករហូតដល់ចប់។</string>
+    <string name="export_preparing">កំពុងរៀបចំ…</string>
+    <string name="export_saving">កំពុងរក្សាទុកក្នុង Movies/KatVid…</string>
+    <string name="export_progress_percent">%1$d%%</string>
+    <string name="export_cancelled_title">បានបោះបង់ការនាំចេញ</string>
+    <string name="export_cancelled_message">គ្មានឯកសារត្រូវបានរក្សាទុកទេ។</string>
+    <string name="export_failed_title">ការនាំចេញបរាជ័យ</string>
+    <string name="permission_storage_title">ត្រូវការការអនុញ្ញាតទំហំផ្ទុក</string>
+    <string name="permission_storage_message">នៅលើកំណែ Android នេះ KatVid ត្រូវការការអនុញ្ញាត ដើម្បីរក្សាទុកវីដេអូក្នុងថត Movies។</string>
+    <string name="permission_storage_denied">ការអនុញ្ញាតត្រូវបានបដិសេធ។ KatVid មិនអាចរក្សាទុកវីដេអូបានទេ បើគ្មានការអនុញ្ញាតនេះ។</string>
+
+    <!-- Errors -->
+    <string name="error_title">មានបញ្ហាកើតឡើង</string>
+    <string name="error_open_video">មិនអាចបើកវីដេអូនេះបានទេ។ វាអាចខូច ឬលែងមានទៀតហើយ។</string>
+    <string name="error_unsupported_video">ទម្រង់វីដេអូនេះមិនត្រូវបានគាំទ្រនៅលើទូរសព្ទនេះទេ។</string>
+    <string name="error_no_video_track">ឯកសារនេះមិនមានវីដេអូទេ។</string>
+    <string name="error_low_storage">ទំហំផ្ទុកទំនេរមិនគ្រប់គ្រាន់ទេ។ ត្រូវការប្រហែល %1$s។ សូមលុបឯកសារខ្លះចេញ ហើយព្យាយាមម្ដងទៀត។</string>
+    <string name="error_export_failed">មិនអាចនាំចេញវីដេអូបានទេ។ សូមសាកល្បងគុណភាពទាបជាងនេះ ឬវីដេអូផ្សេង។</string>
+    <string name="error_encoder">ទូរសព្ទនេះមិនអាចបង្កើតវីដេអូក្នុងគុណភាពនេះបានទេ។ សូមសាកល្បងគុណភាពទាបជាងនេះ។</string>
+    <string name="error_save_failed">មិនអាចរក្សាទុកវីដេអូក្នុង Movies/KatVid បានទេ។</string>
+    <string name="error_no_app">រកមិនឃើញកម្មវិធីសម្រាប់បើកវាទេ។</string>
+
+    <!-- Result -->
+    <string name="result_title">បានរក្សាទុកវីដេអូ</string>
+    <string name="result_saved_location">បានរក្សាទុកក្នុង Movies/KatVid</string>
+    <string name="result_original_size">ទំហំដើម</string>
+    <string name="result_new_size">ទំហំថ្មី</string>
+    <string name="result_smaller_by">តូចជាងមុន %1$d%%</string>
+    <string name="result_larger_by">ធំជាងមុន %1$d%%</string>
+    <string name="share_chooser_title">ចែករំលែកវីដេអូ</string>
+</resources>

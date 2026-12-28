@@ -1,3 +1,74 @@
 <resources>
-    <string name="app_name">KatVid</string>
+    <string name="app_name" translatable="false">KatVid</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_try_again">Try again</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_share">Share</string>
+    <string name="action_edit_another">Edit another</string>
+    <string name="action_back_to_editor">Back to editor</string>
+    <string name="action_choose_another">Choose another video</string>
+
+    <!-- Home -->
+    <string name="home_tagline">Trim and compress your videos</string>
+    <string name="home_privacy">Everything happens on your phone. Nothing is uploaded.</string>
+    <string name="select_video">Select video</string>
+
+    <!-- Editor -->
+    <string name="editor_title">Edit video</string>
+    <string name="loading_video">Opening video…</string>
+    <string name="trim_start">Start</string>
+    <string name="trim_end">End</string>
+    <string name="trim_length">Length</string>
+    <string name="trim_start_handle">Trim start</string>
+    <string name="trim_end_handle">Trim end</string>
+    <string name="quality_title">Quality</string>
+    <string name="quality_original">Original</string>
+    <string name="quality_1080p" translatable="false">1080p</string>
+    <string name="quality_720p" translatable="false">720p</string>
+    <string name="quality_480p" translatable="false">480p</string>
+    <string name="original_resolution">Original: %1$d × %2$d</string>
+    <string name="quality_no_upscale">Sizes bigger than the original are turned off, so your video is never upscaled.</string>
+    <string name="estimated_size_label">Estimated size</string>
+    <string name="estimated_size_value">About %1$s</string>
+    <string name="estimate_note">This is only an estimate. The final size may be different.</string>
+    <string name="no_audio_note">This video has no sound. It will be saved without audio.</string>
+    <string name="export_button">Export</string>
+
+    <!-- Export -->
+    <string name="exporting_title">Exporting video</string>
+    <string name="exporting_message">Please keep KatVid open until it finishes.</string>
+    <string name="export_preparing">Preparing…</string>
+    <string name="export_saving">Saving to Movies/KatVid…</string>
+    <string name="export_progress_percent">%1$d%%</string>
+    <string name="export_cancelled_title">Export cancelled</string>
+    <string name="export_cancelled_message">No file was saved.</string>
+    <string name="export_failed_title">Export failed</string>
+    <string name="permission_storage_title">Storage permission needed</string>
+    <string name="permission_storage_message">On this Android version, KatVid needs permission to save videos to the Movies folder.</string>
+    <string name="permission_storage_denied">Permission was denied. KatVid cannot save the video without it.</string>
+
+    <!-- Errors -->
+    <string name="error_title">Something went wrong</string>
+    <string name="error_open_video">This video could not be opened. It may be damaged or no longer available.</string>
+    <string name="error_unsupported_video">This video format is not supported on this phone.</string>
+    <string name="error_no_video_track">This file does not contain a video.</string>
+    <string name="error_low_storage">Not enough free storage. About %1$s is needed. Free up some space and try again.</string>
+    <string name="error_export_failed">The video could not be exported. Try a lower quality or a different video.</string>
+    <string name="error_encoder">This phone cannot make a video at this quality. Try a lower quality.</string>
+    <string name="error_save_failed">The video could not be saved to Movies/KatVid.</string>
+    <string name="error_no_app">No app was found to open this.</string>
+
+    <!-- Result -->
+    <string name="result_title">Video saved</string>
+    <string name="result_saved_location">Saved to Movies/KatVid</string>
+    <string name="result_original_size">Original size</string>
+    <string name="result_new_size">New size</string>
+    <string name="result_smaller_by">%1$d%% smaller</string>
+    <string name="result_larger_by">%1$d%% larger</string>
+    <string name="share_chooser_title">Share video</string>
 </resources>
