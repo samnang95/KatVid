@@ -70,5 +70,6 @@
     <string name="result_new_size">New size</string>
     <string name="result_smaller_by">%1$d%% smaller</string>
     <string name="result_larger_by">%1$d%% larger</string>
+    <string name="size_unknown">Unknown</string>
     <string name="share_chooser_title">Share video</string>
 </resources>

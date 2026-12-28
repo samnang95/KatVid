@@ -65,5 +65,6 @@
     <string name="result_new_size">ទំហំថ្មី</string>
     <string name="result_smaller_by">តូចជាងមុន %1$d%%</string>
     <string name="result_larger_by">ធំជាងមុន %1$d%%</string>
+    <string name="size_unknown">មិនស្គាល់</string>
     <string name="share_chooser_title">ចែករំលែកវីដេអូ</string>
 </resources>

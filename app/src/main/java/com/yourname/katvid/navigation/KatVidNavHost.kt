@@ -1,6 +1,5 @@
 package com.yourname.katvid.navigation
 
-import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.dropUnlessResumed
@@ -8,11 +7,16 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.yourname.katvid.ui.editor.EditorScreen
+import com.yourname.katvid.ui.export.ExportScreen
 import com.yourname.katvid.ui.home.HomeScreen
+import com.yourname.katvid.ui.result.ResultScreen
 
-private const val TAG = "KatVid"
-
-/** Connects all screens together. New screens are added here in later steps. */
+/**
+ * Connects the four screens: Home → Editor → Export → Result.
+ *
+ * dropUnlessResumed ignores extra taps while a screen is already leaving,
+ * so a quick double tap cannot close two screens at once.
+ */
 @Composable
 fun KatVidNavHost(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
@@ -32,12 +36,27 @@ fun KatVidNavHost(modifier: Modifier = Modifier) {
 
         composable<EditorRoute> {
             EditorScreen(
-                // dropUnlessResumed ignores extra taps while the screen is already leaving,
-                // so a double tap on Back cannot close two screens.
                 onBack = dropUnlessResumed { navController.popBackStack() },
-                onExport = { route ->
-                    // Step 4 replaces this line with: navController.navigate(route)
-                    Log.d(TAG, "Export requested: $route")
+                onExport = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<ExportRoute> {
+            ExportScreen(
+                onBackToEditor = dropUnlessResumed { navController.popBackStack() },
+                onFinished = { result ->
+                    // Close Editor and Export so Back from Result goes straight to Home.
+                    navController.navigate(result) {
+                        popUpTo<HomeRoute>()
+                    }
+                },
+            )
+        }
+
+        composable<ResultRoute> {
+            ResultScreen(
+                onEditAnother = dropUnlessResumed {
+                    navController.popBackStack<HomeRoute>(inclusive = false)
                 },
             )
         }
