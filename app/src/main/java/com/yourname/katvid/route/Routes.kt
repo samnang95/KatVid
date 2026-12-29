@@ -1,4 +1,4 @@
-package com.yourname.katvid.core.navigation
+package com.yourname.katvid.route
 
 import kotlinx.serialization.Serializable
 
@@ -9,6 +9,12 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data object HomeRoute
+
+@Serializable
+data object MyVideosRoute
+
+@Serializable
+data object SettingsRoute
 
 /** [videoUri] is the content:// address the Photo Picker gave us. */
 @Serializable

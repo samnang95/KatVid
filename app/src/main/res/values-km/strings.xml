@@ -67,4 +67,15 @@
     <string name="result_larger_by">ធំជាងមុន %1$d%%</string>
     <string name="size_unknown">មិនស្គាល់</string>
     <string name="share_chooser_title">ចែករំលែកវីដេអូ</string>
+
+    <!-- Tabs, My videos, Settings -->
+    <string name="tab_edit">កែវីដេអូ</string>
+    <string name="tab_my_videos">វីដេអូរបស់ខ្ញុំ</string>
+    <string name="tab_settings">ការកំណត់</string>
+    <string name="my_videos_empty">មិនទាន់មានវីដេអូទេ។ វីដេអូដែលអ្នកនាំចេញដោយកម្មវិធីនេះនឹងបង្ហាញនៅទីនេះ។</string>
+    <string name="my_videos_permission">សូមអនុញ្ញាតឱ្យចូលប្រើទំហំផ្ទុក ដើម្បីមើលវីដេអូ KatVid របស់អ្នក។</string>
+    <string name="settings_language">ភាសា</string>
+    <string name="language_system">តាមទូរសព្ទ</string>
+    <string name="settings_about">អំពីកម្មវិធី</string>
+    <string name="settings_version">កំណែ %1$s</string>
 </resources>

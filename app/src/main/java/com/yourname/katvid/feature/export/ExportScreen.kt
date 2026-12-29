@@ -36,7 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.yourname.katvid.R
 import com.yourname.katvid.core.mvi.CollectEffects
-import com.yourname.katvid.core.navigation.ResultRoute
+import com.yourname.katvid.route.ResultRoute
 import com.yourname.katvid.core.util.Formatters
 import com.yourname.katvid.domain.model.ExportError
 

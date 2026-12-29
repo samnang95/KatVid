@@ -1,7 +1,7 @@
 package com.yourname.katvid.feature.editor
 
 import android.graphics.Bitmap
-import com.yourname.katvid.core.navigation.ExportRoute
+import com.yourname.katvid.route.ExportRoute
 import com.yourname.katvid.domain.model.Quality
 import com.yourname.katvid.domain.model.VideoError
 import com.yourname.katvid.domain.model.VideoInfo

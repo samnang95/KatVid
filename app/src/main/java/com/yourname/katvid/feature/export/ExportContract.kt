@@ -1,6 +1,6 @@
 package com.yourname.katvid.feature.export
 
-import com.yourname.katvid.core.navigation.ResultRoute
+import com.yourname.katvid.route.ResultRoute
 import com.yourname.katvid.domain.model.ExportError
 
 /** What the Export screen shows. */

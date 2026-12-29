@@ -1,6 +1,6 @@
 package com.yourname.katvid.feature
 
-import com.yourname.katvid.core.navigation.ResultRoute
+import com.yourname.katvid.route.ResultRoute
 import com.yourname.katvid.feature.home.HomeEffect
 import com.yourname.katvid.feature.home.HomeIntent
 import com.yourname.katvid.feature.home.HomeViewModel

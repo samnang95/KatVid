@@ -7,8 +7,8 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.toRoute
 import com.yourname.katvid.core.mvi.MviViewModel
-import com.yourname.katvid.core.navigation.ExportRoute
-import com.yourname.katvid.core.navigation.ResultRoute
+import com.yourname.katvid.route.ExportRoute
+import com.yourname.katvid.route.ResultRoute
 import com.yourname.katvid.di.appContainer
 import com.yourname.katvid.domain.model.ExportProgress
 import com.yourname.katvid.domain.usecase.ExportVideoUseCase

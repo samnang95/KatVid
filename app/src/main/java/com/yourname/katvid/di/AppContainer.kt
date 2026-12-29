@@ -7,10 +7,14 @@ import androidx.media3.common.AudioAttributes
 import androidx.media3.exoplayer.ExoPlayer
 import com.yourname.katvid.KatVidApplication
 import com.yourname.katvid.data.export.Media3VideoExporter
+import com.yourname.katvid.data.settings.DeviceLanguageRepository
 import com.yourname.katvid.data.storage.DeviceExportStorage
+import com.yourname.katvid.data.storage.MediaStoreExportedVideos
 import com.yourname.katvid.data.storage.MediaStoreVideoSaver
 import com.yourname.katvid.data.video.VideoRepositoryImpl
 import com.yourname.katvid.domain.repository.ExportStorage
+import com.yourname.katvid.domain.repository.ExportedVideosRepository
+import com.yourname.katvid.domain.repository.LanguageRepository
 import com.yourname.katvid.domain.repository.VideoExporter
 import com.yourname.katvid.domain.repository.VideoRepository
 import com.yourname.katvid.domain.repository.VideoSaver
@@ -29,6 +33,9 @@ class AppContainer(context: Context) {
     val videoExporter: VideoExporter by lazy { Media3VideoExporter(appContext) }
     private val videoSaver: VideoSaver by lazy { MediaStoreVideoSaver(appContext) }
     private val exportStorage: ExportStorage by lazy { DeviceExportStorage(appContext) }
+
+    val exportedVideos: ExportedVideosRepository by lazy { MediaStoreExportedVideos(appContext) }
+    val languages: LanguageRepository by lazy { DeviceLanguageRepository(appContext) }
 
     // Domain
     val loadVideoInfo by lazy { LoadVideoInfoUseCase(videoRepository) }

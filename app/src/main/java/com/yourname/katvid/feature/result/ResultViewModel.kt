@@ -6,7 +6,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.toRoute
 import com.yourname.katvid.core.mvi.MviViewModel
-import com.yourname.katvid.core.navigation.ResultRoute
+import com.yourname.katvid.route.ResultRoute
 
 /**
  * The Result screen's data comes from the navigation route, which Android saves for us,

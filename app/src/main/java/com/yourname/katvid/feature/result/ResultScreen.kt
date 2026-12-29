@@ -1,10 +1,5 @@
 package com.yourname.katvid.feature.result
 
-import android.content.ActivityNotFoundException
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
-import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -46,6 +41,7 @@ import com.yourname.katvid.R
 import com.yourname.katvid.core.designsystem.theme.KatVidTheme
 import com.yourname.katvid.core.mvi.CollectEffects
 import com.yourname.katvid.core.util.Formatters
+import com.yourname.katvid.core.util.VideoIntents
 
 /**
  * Last screen: shows the original and new size, with Play, Share and "Edit another".
@@ -61,8 +57,8 @@ fun ResultScreen(
 
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
-            is ResultEffect.PlayVideo -> playVideo(context, effect.uri.toUri())
-            is ResultEffect.ShareVideo -> shareVideo(context, effect.uri.toUri())
+            is ResultEffect.PlayVideo -> VideoIntents.play(context, effect.uri.toUri())
+            is ResultEffect.ShareVideo -> VideoIntents.share(context, effect.uri.toUri())
             ResultEffect.OpenHome -> onEditAnother()
         }
     }
@@ -219,33 +215,6 @@ private fun SizeRow(label: String, value: String, emphasized: Boolean = false) {
         )
     }
 }
-
-/** Opens the saved video in the phone's video player. */
-private fun playVideo(context: Context, uri: Uri) {
-    val intent = Intent(Intent.ACTION_VIEW)
-        .setDataAndType(uri, MIME_MP4)
-        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    startSafely(context, intent)
-}
-
-/** Opens the Android share sheet for the saved video. */
-private fun shareVideo(context: Context, uri: Uri) {
-    val send = Intent(Intent.ACTION_SEND)
-        .setType(MIME_MP4)
-        .putExtra(Intent.EXTRA_STREAM, uri)
-        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    startSafely(context, Intent.createChooser(send, context.getString(R.string.share_chooser_title)))
-}
-
-private fun startSafely(context: Context, intent: Intent) {
-    try {
-        context.startActivity(intent)
-    } catch (e: ActivityNotFoundException) {
-        Toast.makeText(context, R.string.error_no_app, Toast.LENGTH_SHORT).show()
-    }
-}
-
-private const val MIME_MP4 = "video/mp4"
 
 @Preview(showBackground = true)
 @Preview(showBackground = true, uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)

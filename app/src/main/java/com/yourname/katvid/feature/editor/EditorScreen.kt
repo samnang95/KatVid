@@ -59,7 +59,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.compose.ContentFrame
 import com.yourname.katvid.R
 import com.yourname.katvid.core.mvi.CollectEffects
-import com.yourname.katvid.core.navigation.ExportRoute
+import com.yourname.katvid.route.ExportRoute
 import com.yourname.katvid.core.util.Formatters
 import com.yourname.katvid.domain.model.Quality
 import com.yourname.katvid.domain.model.VideoError

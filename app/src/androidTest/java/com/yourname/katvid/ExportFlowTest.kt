@@ -1,5 +1,6 @@
 package com.yourname.katvid
 
+import com.yourname.katvid.route.KatVidNavHost
 import android.Manifest
 import android.net.Uri
 import android.os.Build
@@ -17,8 +18,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.yourname.katvid.core.navigation.EditorRoute
-import com.yourname.katvid.core.navigation.ResultRoute
+import com.yourname.katvid.route.EditorRoute
+import com.yourname.katvid.route.ResultRoute
 import com.yourname.katvid.core.designsystem.theme.KatVidTheme
 import org.junit.After
 import org.junit.Assert.assertEquals

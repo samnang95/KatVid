@@ -6,7 +6,7 @@ import android.os.Build
 import androidx.core.net.toUri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.yourname.katvid.core.navigation.ExportRoute
+import com.yourname.katvid.route.ExportRoute
 import com.yourname.katvid.di.AppContainer
 import com.yourname.katvid.feature.export.ExportEffect
 import com.yourname.katvid.feature.export.ExportIntent

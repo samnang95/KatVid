@@ -1,7 +1,17 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+}
+
+// Settings for each flavor: .env.dev and .env.prod in the project folder.
+// They are not committed; see .env.example.
+fun envString(flavor: String, name: String): String {
+    val env = Properties()
+    rootProject.file(".env.$flavor").takeIf { it.exists() }?.reader()?.use { env.load(it) }
+    return "\"" + env.getProperty(name, "").trim() + "\""
 }
 
 android {
@@ -29,9 +39,11 @@ android {
             isDefault = true
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
+            buildConfigField("String", "API_BASE_URL", envString("dev", "API_BASE_URL"))
         }
         create("prod") {
             dimension = "environment"
+            buildConfigField("String", "API_BASE_URL", envString("prod", "API_BASE_URL"))
         }
     }
 
@@ -49,6 +61,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     androidResources {
         // Builds the list of app languages (English, Khmer) for Android 13+ per-app language settings.
