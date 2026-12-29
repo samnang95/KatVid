@@ -3,6 +3,7 @@ package com.yourname.katvid.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.dropUnlessResumed
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -18,9 +19,10 @@ import com.yourname.katvid.ui.result.ResultScreen
  * so a quick double tap cannot close two screens at once.
  */
 @Composable
-fun KatVidNavHost(modifier: Modifier = Modifier) {
-    val navController = rememberNavController()
-
+fun KatVidNavHost(
+    modifier: Modifier = Modifier,
+    navController: NavHostController = rememberNavController(),
+) {
     NavHost(
         navController = navController,
         startDestination = HomeRoute,

@@ -2,6 +2,7 @@ package com.yourname.katvid.data
 
 import android.content.Context
 import android.net.Uri
+import android.os.Build
 import androidx.annotation.OptIn
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
@@ -11,6 +12,7 @@ import androidx.media3.transformer.AudioEncoderSettings
 import androidx.media3.transformer.Composition
 import androidx.media3.transformer.DefaultEncoderFactory
 import androidx.media3.transformer.EditedMediaItem
+import androidx.media3.transformer.EditedMediaItemSequence
 import androidx.media3.transformer.Effects
 import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
@@ -75,7 +77,7 @@ class VideoExporter(context: Context) {
                 }
             })
 
-            transformer.start(buildMediaItem(request), outputFile.absolutePath)
+            transformer.start(buildComposition(request), outputFile.absolutePath)
 
             val progressJob = launch {
                 val holder = ProgressHolder()
@@ -98,6 +100,25 @@ class VideoExporter(context: Context) {
                 }
             }
         }
+    }
+
+    private fun buildComposition(request: ExportRequest): Composition {
+        val items = listOf(buildMediaItem(request))
+        val sequence = if (request.info.hasAudio) {
+            EditedMediaItemSequence.withAudioAndVideoFrom(items)
+        } else {
+            EditedMediaItemSequence.withVideoFrom(items)
+        }
+        return Composition.Builder(sequence)
+            .apply {
+                // HDR video must become normal (SDR) video. Otherwise Transformer ignores our H.264
+                // choice and writes H.265 on phones that can encode HDR. Needs Android 10+.
+                // Normal videos are not affected.
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    setHdrMode(Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL)
+                }
+            }
+            .build()
     }
 
     private fun buildMediaItem(request: ExportRequest): EditedMediaItem {
