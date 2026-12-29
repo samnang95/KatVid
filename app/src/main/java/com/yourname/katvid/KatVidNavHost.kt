@@ -16,12 +16,6 @@ import com.yourname.katvid.feature.export.ExportScreen
 import com.yourname.katvid.feature.home.HomeScreen
 import com.yourname.katvid.feature.result.ResultScreen
 
-/**
- * Connects the four screens: Home → Editor → Export → Result.
- *
- * dropUnlessResumed ignores extra taps while a screen is already leaving,
- * so a quick double tap cannot close two screens at once.
- */
 @Composable
 fun KatVidNavHost(
     modifier: Modifier = Modifier,
