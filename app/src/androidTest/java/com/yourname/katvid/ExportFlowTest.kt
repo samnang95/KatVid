@@ -17,10 +17,9 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.yourname.katvid.navigation.EditorRoute
-import com.yourname.katvid.navigation.KatVidNavHost
-import com.yourname.katvid.navigation.ResultRoute
-import com.yourname.katvid.ui.theme.KatVidTheme
+import com.yourname.katvid.core.navigation.EditorRoute
+import com.yourname.katvid.core.navigation.ResultRoute
+import com.yourname.katvid.core.designsystem.theme.KatVidTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

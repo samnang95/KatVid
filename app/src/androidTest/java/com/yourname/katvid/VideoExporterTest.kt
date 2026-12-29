@@ -4,12 +4,14 @@ import android.media.MediaFormat
 import android.os.Build
 import androidx.core.net.toUri
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.yourname.katvid.data.ExportRequest
-import com.yourname.katvid.data.Quality
-import com.yourname.katvid.data.VideoExporter
-import com.yourname.katvid.data.VideoInfo
-import com.yourname.katvid.data.VideoLoadResult
-import com.yourname.katvid.data.VideoRepository
+import com.yourname.katvid.di.AppContainer
+import com.yourname.katvid.domain.model.ExportRequest
+import com.yourname.katvid.domain.model.Quality
+import com.yourname.katvid.domain.model.VideoInfo
+import com.yourname.katvid.domain.model.VideoLoadResult
+import java.io.File
+import kotlin.math.abs
+import kotlin.math.min
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -20,15 +22,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.File
-import kotlin.math.abs
-import kotlin.math.min
 
 /** Runs real exports on the device and checks the finished files. */
 @RunWith(AndroidJUnit4::class)
 class VideoExporterTest {
 
     private val context = TestVideos.context
+    private val container = AppContainer(context)
     private val output = File(context.cacheDir, "exporter_test.mp4")
 
     @After
@@ -38,16 +38,16 @@ class VideoExporterTest {
     }
 
     private fun load(name: String): VideoInfo = runBlocking {
-        val result = VideoRepository(context).loadVideoInfo(TestVideos.copyToCache(name))
+        val result = container.videoRepository.loadVideoInfo(TestVideos.copyToCache(name).toString())
         assumeTrue("This device cannot decode $name", result is VideoLoadResult.Success)
         (result as VideoLoadResult.Success).info
     }
 
     private fun export(name: String, startMs: Long, endMs: Long, quality: Quality): VideoInfo = runBlocking {
         val info = load(name)
-        val request = ExportRequest(TestVideos.copyToCache(name), startMs, endMs, info, quality)
-        withTimeout(60_000) { VideoExporter(context).export(request, output) {} }
-        (VideoRepository(context).loadVideoInfo(output.toUri()) as VideoLoadResult.Success).info
+        val request = ExportRequest(TestVideos.copyToCache(name).toString(), startMs, endMs, info, quality)
+        withTimeout(60_000) { container.videoExporter.export(request, output) {} }
+        (container.videoRepository.loadVideoInfo(output.toUri().toString()) as VideoLoadResult.Success).info
     }
 
     @Test
